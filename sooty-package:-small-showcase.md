@@ -140,8 +140,6 @@ getdata("antarctica-amsr2-asi-s3125-tif")
 
 This is a [`SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html) object as defined by the terra package. The data is a rectangular array of floating point values of sea ice concentration. The object reports the size of the data in pixels (`dimension`), the size of the pixels (`resolution`, width and height in x,y directions), the geographic `extent`, and the `coord.ref` (or CRS, the map projection), some other details and the date. See the [terra package](https://rspatial.github.io/terra/index.html) for details of working with these objects. 
 
-We don't need terra to work with these data, other packages such as [gdalraster](https://usdaforestservice.github.io/gdalraster/) and [stars](https://r-spatial.github.io/stars/) work as well to open and read these urls. 
-
 ### Global sea surface temperature (SST), high resolution.  
 
 ```r
@@ -357,7 +355,10 @@ ds@source
 ```
 
 
-The great thing about the `ds` object is is that the `@properties` are *always live*. Accesing a property with `@` actually triggers a function call, and this always calls out to the internet store where the sooty files are kept, so we are now a lot more reliable with getting the very latest data (all going well). 
+The great thing about the `ds` object is is that the `@properties` are *always live*. Accessing a property with `@` actually triggers a function call, and this always calls out to the internet store where the sooty files are kept, so we are now a lot more reliable with getting the very latest data (all going well). 
+
+
+Above we wrote a function to actually load and read the data with the terra package, but we don't have to use terra:  other packages such as [gdalraster](https://usdaforestservice.github.io/gdalraster/) and [stars](https://r-spatial.github.io/stars/). The GIS software [QGIS](https://qgis.org/) and  Python packages [xarray](https://xarray.dev/), [rasterio](https://rasterio.readthedocs.io/en/stable/), and [osgeo.gdal](https://gdal.org/en/stable/api/python/osgeo.gdal.html) work as well to open and read these urls.  
 
 
 ## Frequently asked questions
