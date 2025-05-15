@@ -1,8 +1,8 @@
-Welcome to sooty! This is an in-development [R package](https://www.r-project.org/) by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
+Welcome to sooty! This is an in-development [R package](https://www.r-project.org/) by the Integrated Digital East Antarctica (IDEA) project at the Australian Antarctic Division (AAD). 
 
-[sooty](https://mdsumner.github.io/sooty/) provides access to time series data of ocean surface properties: temperature, altimetry, sea ice, currents, chlorophyll-a, and winds. 
+[sooty](https://mdsumner.github.io/sooty/) provides access to time series data of ocean surface properties: temperature (SST), altimetry, sea ice, currents, chlorophyll-a, and winds. 
 
-We intend this to replace some of our existing data science support for working with remote-sensing / model-output / environmental  data sets. 
+We intend this to replace some of our [existing data science support](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
 
 ### Caveats first
 
@@ -271,7 +271,10 @@ Here *curated* means not just all the files provided by the publisher of the dat
 
 (there will be other columns but we're not committed to those, we keep things like internal details of where the data live so that we can easily change that in future, but this is all WIP). 
 
-The full curated set is availble in sooty by running 
+sooty relies heavily on the [bowerbird](https://docs.ropensci.org/bowerbird/) and [blueant](https://australianantarcticdivision.github.io/blueant/) packages maintained by [Ben Raymond](https://github.com/raymondben) in the IDEA project at the AAD. 
+
+
+The full curated set is available in sooty by running 
 
 ```r
 library(sooty)
