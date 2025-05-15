@@ -6,17 +6,22 @@ We intend this to replace some of our existing data science support for working 
 
 ### Caveats first
 
-In this code below we create a function called `getdata()` which represents the kind of functionality that we might use to replace existing systems, but please treat this as unsupported and in-development for now. Any feedback is welcome, but be aware that names of things and functionality will probably change before an official release of any software. 
+In this code below we create a function called `getdata()` to read raster data, feedback is welcome, but be aware that names of things and functionality will probably change before an official release of any software. 
 
-Also please be aware that availability of datasets and their form may change, access to the file list in sooty is always live, and the actual coverage or availability of the data can change (but we hope to make this as smooth and reliable as possible!). 
+The form and availability of datasets may change (but we hope to make this as smooth and reliable as possible!). 
 
-In sooty we aim for this to **work anywhere** to run in R (you will need internet connection). 
+The R package sooty should **work anywhere** (you will need internet connection). 
 
-There may be limitations in R or package versions, so please let us know of your experiences installing the packages and running the function. We need to install the sooty package from Github, and at very least need installed 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'. The code below will do this if needed. 
+sooty must be installed from Github, and there may be limitations depending on R and package installs, let us know of your experiences.  
+
+
+sooty requires CRAN packages 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'.  (Note that while and early 'sooty' is on CRAN, it must be the github version, for now). 
+
+The code below will do everything needed. 
 
 ### Show me the code!
 
-First install some packages and define the `getdata()` function.   ('sooty' is on CRAN, but that won't work for us it must be the github version, for now). 
+Install packages and define the `getdata()` function.   
 
 ```R
 #install.packages("remotes")
