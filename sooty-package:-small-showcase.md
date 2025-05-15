@@ -2,7 +2,7 @@ Welcome to sooty! This is an in-development [R package](https://www.r-project.or
 
 [sooty](https://mdsumner.github.io/sooty/) provides access to time series data of ocean surface properties: temperature (SST), altimetry, sea ice, currents, chlorophyll-a, and winds. 
 
-We intend this to improve some of our [data science software](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
+We intend this to improve some of our data science [software](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
 
 ## Caveats first
 
