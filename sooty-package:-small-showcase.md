@@ -136,7 +136,7 @@ getdata("ccmp-wind-product-v2")
 Southern hemisphere sea ice at 25km resolution, since 1978. 
 
 ``` r
-
+## this product may have multiple variables (same data, different sensor/platform)
 getdata("NSIDC_SEAICE_PS_S25km")
 #> class       : SpatRaster 
 #> dimensions  : 332, 316, 3  (nrow, ncol, nlyr)
@@ -194,7 +194,7 @@ getdata("ccmp-wind-product-v2", as.Date("2024-01-10"))
 
 ``` r
 
-## this product may have multiple variables (same data, different sensor/platform)        
+        
 getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
 #> class       : SpatRaster 
 #> dimensions  : 332, 316, 1  (nrow, ncol, nlyr)
