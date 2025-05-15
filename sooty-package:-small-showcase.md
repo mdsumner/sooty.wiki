@@ -4,7 +4,7 @@ Welcome to sooty! This is an in-development [R package](https://www.r-project.or
 
 We intend this to replace some of our [existing data science support](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
 
-### Caveats first
+## Caveats first
 
 In this code below we create a function called `getdata()` to read raster data, it handles choice of dataset and date, and then finds the relevant url and opens it with the R [terra package](https://rspatial.github.io/terra/index.html) which uses [GDAL](https://gdal.org/) to read geospatial data. 
 
@@ -19,7 +19,7 @@ sooty requires CRAN packages `remotes`, `arrow`, `curl`, `dplyr`, `S7`, and `ter
 
 The code below will do everything needed.
 
-### Show me the code!
+## Show me the code!
 
 Install packages and define the `getdata()` function.   
 
@@ -90,7 +90,7 @@ getdata <- function(dataset, date, latest = TRUE) {
 
 ```
 
-### What dataset names can we use? 
+## What dataset names can we use? 
 
 First, we can find out from sooty what datasets it knows about, with helpful feedback. Run our `getdata()` to find out. 
 
