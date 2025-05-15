@@ -15,7 +15,7 @@ The R package sooty should **work anywhere** (you will need internet connection)
 sooty must be installed from Github, and there may be limitations depending on R and package installs, let us know of your experiences.  
 
 
-sooty requires CRAN packages 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'.  (Note that while an early version 'sooty' is on CRAN, it must be the github version, for now). 
+sooty requires CRAN packages `remotes`, `arrow`, `curl`, `dplyr`, `S7`, and `terra`.  (Note that while an early version sooty is on CRAN, it must be the Github version, for now). 
 
 The code below will do everything needed.
 
