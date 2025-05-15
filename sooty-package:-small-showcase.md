@@ -217,7 +217,86 @@ getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
 
 
 
+## What is sooty doing? 
+
+There's no spatial-data functionality in sooty itself, it just knows about some datasets that we are interested in for Southern Ocean research. These are files on the internet that spatial packages in R can read directly, and we can 
+
+- get a huge file listing of every *curated* file we have access to
+- ask sooty for just the files for a particular dataset (i.e. an entire time series set of daily files for SST)
+
+Here *curated* means not just all the files provided by the publisher of the data, but all the files that comprise a nice clean time series in order (real datasets contain preliminary or staged files in near-real-time that are later updated and made official). We clean up this set and arrange sooty to access the set that we authorize as being *unique* and *ordered in time*, and so this presents as a table with the following columns: 
+
+- **date** this is the date(-time) of the data in the file, it's not a formal definition just consider it the "start time" and a way to get the "nearest in time" file
+- **source** this is the data file, a spatial package should be able to read this directly
+
+(there will be other columns but we're not committed to those, we keep things like internal details of where the data live so that we can easily change that in future, but this is all WIP). 
+
+The full curated set is availble in sooty by running 
+
+```r
+library(sooty)
+sooty_files()
+```
+
+That can be explored for time ranges, and available datasets. This enables us to quickly see what kind of data we have on hand, and any problems that might not have an obvious cause when we start reading data. 
+
+```r
+library(sooty)
+sooty_files() |> dplyr::group_by(Dataset) |> dplyr::summarize(earliest = min(date), latest = max(date), n = n())
+```
 
 ```
+# A tibble: 11 × 4
+   Dataset                        earliest            latest                  n
+   <chr>                          <dttm>              <dttm>              <int>
+ 1 BREMEN-SEAICE-SMOS-north       2010-05-01 00:00:00 2025-05-13 00:00:00  5467
+ 2 BREMEN-SEAICE-SMOS-south       2010-10-01 00:00:00 2016-05-03 00:00:00    12
+ 3 NSIDC_SEAICE_PS_N25km          1978-10-26 00:00:00 2025-05-13 00:00:00 16996
+ 4 NSIDC_SEAICE_PS_S25km          1978-10-26 00:00:00 2025-05-13 00:00:00 16996
+ 5 SEALEVEL_GLO_PHY_L4            1993-01-01 00:00:00 2025-05-14 00:00:00 11708
+ 6 antarctica-amsr2-asi-s3125-tif 2012-07-02 00:00:00 2025-05-13 00:00:00  4688
+ 7 ccmp-wind-product-v2           1993-01-02 00:00:00 2024-08-31 00:00:00 11552
+ 8 esacci-tif                     1997-09-01 00:00:00 2025-03-01 00:00:00   331
+ 9 ghrsst-tif                     2002-06-01 00:00:00 2025-05-13 00:00:00  8383
+10 oisst-avhrr-v02r01             1981-09-01 00:00:00 2025-05-13 00:00:00 15961
+11 oisst-tif                      1981-09-01 00:00:00 2025-05-13 00:00:00 15961
+```
+
+There is also a `dataset()` object, we can create one like this: 
+
+```r
+library(sooty)
+
+ds <- dataset("esacci-tif")
+
+ds@source
+
+```
+
+`ds@source` is the table of files for this dataset, with columns 'date', and 'source'
+
+
+```
+# A tibble: 331 × 7
+   date                source                                                                                                                                                         Dataset Bucket Key   Protocol Host 
+   <dttm>              <chr>                                                                                                                                                          <chr>   <chr>  <chr> <chr>    <chr>
+ 1 1997-09-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 2 1997-10-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 3 1997-11-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 4 1997-12-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 5 1998-01-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 6 1998-02-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 7 1998-03-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 8 1998-04-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+ 9 1998-05-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+10 1998-06-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
+# ℹ 321 more rows
+# ℹ Use `print(n = ...)` to see more rows
+```
+
+
+The great thing about the `ds` object is is that the `@properties` are *always live*. Accesing a property with `@` actually triggers a function call, and this always calls out to the internet store where the sooty files are kept, so we are now a lot more reliable with getting the very latest data (all going well). 
+
+
 
 
