@@ -90,7 +90,9 @@ getdata <- function(dataset, date, latest = TRUE) {
 
 ```
 
-Now, some examples. 
+### What dataset names can we use? 
+
+First, we can find out from sooty what dataset it knows about, the feedback aims to be helpful and useable immediately. Run our `getdata()` to find out. 
 
 ```r
 ## no arguments, or an invalid dataset name we get a list of available datasets
@@ -114,7 +116,10 @@ getdata(dataset = "I-don't-exist")
 #> SEALEVEL_GLO_PHY_L4
 ```
 
-Sea ice southern hemisphere at 3.125 km resolution. 
+Now some real examples, those named datasets have access to time series raster data of ocean properties. 
+
+
+### Sea ice southern hemisphere at 3.125 km resolution. 
 
 ```r
 getdata("antarctica-amsr2-asi-s3125-tif")
@@ -129,7 +134,7 @@ getdata("antarctica-amsr2-asi-s3125-tif")
 #> time        : 2025-05-13 UTC
 ```
 
-Global sea surface temperature (SST), high resolution.  
+### Global sea surface temperature (SST), high resolution.  
 
 ```r
 getdata("ghrsst-tif")
@@ -143,7 +148,7 @@ getdata("ghrsst-tif")
 #> time        : 2025-05-13 UTC
 ```
 
-Global sea surface temperature (SST), low resolution.  
+### Global sea surface temperature (SST), low resolution.  
 
 ```r
 getdata("oisst-tif")  ## warning this one will change from 0,360 longitudes to -180,180 sometime soon
@@ -157,7 +162,7 @@ getdata("oisst-tif")  ## warning this one will change from 0,360 longitudes to -
 #> time        : 2025-05-12 UTC 
 ```
 
-Global winds at 6hourly time step. 
+### Global winds at 6hourly time step. 
 
 ``` r
 
@@ -180,7 +185,7 @@ getdata("ccmp-wind-product-v2")
 #> time        : 2024-08-31 to 2024-08-31 18:00:00 (2 steps) UTC
 ```
 
-Southern hemisphere sea ice at 25km resolution, since 1978. 
+### Southern hemisphere sea ice at 25km resolution, since 1978. 
 
 ``` r
 ## this product may have multiple variables (same data, different sensor/platform)
@@ -201,6 +206,9 @@ getdata("NSIDC_SEAICE_PS_S25km")
 #> time (days) : 2025-05-13
 ```
 
+### Specify a particular date(-time)
+
+Above we run out function without specifying the date so we got the latest available. Now we can give a specific date. 
 
 ``` r
 ## specify a given date
