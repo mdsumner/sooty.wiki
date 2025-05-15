@@ -24,10 +24,10 @@ The code below will do everything needed.
 Install packages and define the `getdata()` function.   
 
 
- (If R says "do you wish to  install from sources ..." click No, contact us if any problems). 
 
 ```R
-#install.packages("remotes")
+##  (If R says "do you wish to  install from sources ..." click No, contact us if any problems). 
+#install.packages("remotes") ## install this first to run remote::install_* s in the next lines
 remotes::install_cran(c("arrow", "curl", "dplyr", "S7", "terra"))
 remotes::install_github("mdsumner/sooty")
 
