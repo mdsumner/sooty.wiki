@@ -6,8 +6,9 @@ We intend this to improve some of our [data science software](https://australian
 
 ## Caveats first
 
-In this code below we create a function called `getdata()` to read raster data, it handles choice of dataset and date, and then finds the relevant url and opens it with the R [terra package](https://rspatial.github.io/terra/index.html) which uses [GDAL](https://gdal.org/) to read geospatial data. 
+In code below we create a function called `getdata()` to read raster data, it handles choice of dataset and date, and then finds the relevant url and opens it with the R [terra package](https://rspatial.github.io/terra/index.html) which uses [GDAL](https://gdal.org/) to read geospatial data. 
 
+To achieve this it leverages sooty, which when asked for a named dataset will return the set of files that comprise it. See [what is sooty doing](#what-is-sooty-doing)
 The form and availability of datasets may change (but we hope to make this as smooth and reliable as possible!). 
 
 The R package sooty should **work anywhere** (you will need internet connection). 
@@ -214,7 +215,7 @@ getdata("NSIDC_SEAICE_PS_S25km")
 
 ## Specify a particular date(-time)
 
-Above we run out function without specifying the date so we got the latest available. Now we can give a specific date. 
+Above we ran `getdata()` without specifying the date so we got the latest available. Now we can give a specific date. 
 
 ``` r
 ## specify a given date
