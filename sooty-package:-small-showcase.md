@@ -358,7 +358,7 @@ ds@source
 The great thing about the `ds` object is is that the `@properties` are *always live*. Accessing a property with `@` actually triggers a function call, and this always calls out to the internet store where the sooty files are kept, so we are now a lot more reliable with getting the very latest data (all going well). 
 
 
-Above we wrote a function to actually load and read the data with the terra package, but we don't have to use terra:  other packages such as [gdalraster](https://usdaforestservice.github.io/gdalraster/) and [stars](https://r-spatial.github.io/stars/). The GIS software [QGIS](https://qgis.org/) and  Python packages [xarray](https://xarray.dev/), [rasterio](https://rasterio.readthedocs.io/en/stable/), and [osgeo.gdal](https://gdal.org/en/stable/api/python/osgeo.gdal.html) work as well to open and read these urls.  
+Above we wrote a function to actually load and read the data with the terra package, but we don't have to use terra:  other packages such as [gdalraster](https://usdaforestservice.github.io/gdalraster/) and [stars](https://r-spatial.github.io/stars/) are powered by GDAL and can stream data from these urls. The GIS software [QGIS](https://qgis.org/) and  Python packages [xarray](https://xarray.dev/), [rasterio](https://rasterio.readthedocs.io/en/stable/), and [osgeo.gdal](https://gdal.org/en/stable/api/python/osgeo.gdal.html) work as well to open and read these urls. These packages are all rather different, it's the underlying abstraction logic of GDAL that we use to ensure commonality across different systems.   
 
 
 ## Frequently asked questions
