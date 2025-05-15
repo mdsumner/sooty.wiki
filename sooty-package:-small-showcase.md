@@ -2,7 +2,7 @@ Welcome to sooty! This is an in-development package by the Integrated Digital Ea
 
 sooty provides access to time series data of ocean surface properties: temperature, altimetry, sea ice, currents, chlorophyll-a, and winds. 
 
-We intend this to replace some of our existing data science support for working with remote sensing / environmental / model output data sets. 
+We intend this to replace some of our existing data science support for working with remote-sensing / model-output / environmental  data sets. 
 
 ### Caveats first
 
