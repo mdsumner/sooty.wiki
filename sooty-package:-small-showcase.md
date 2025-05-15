@@ -275,17 +275,14 @@ getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
 
 ## What is sooty doing? 
 
-There's no spatial-data functionality in sooty itself, it just knows about some datasets that we are interested in for Southern Ocean research. These are files on the internet that spatial packages in R can read directly, and we can 
-
-- get a huge file listing of every *curated* file we have access to (run `sooty_files()`)
-- ask sooty for just the files for a particular dataset (i.e. an entire time series) (run `dataset(<name>)@source`)
+There's no spatial-data functionality in sooty itself, it just knows about some datasets that we are interested in for Southern Ocean research. These are files on the internet that spatial packages in R can read directly, and sooty allows to get a huge file listing of every *curated* file we have access to (run `sooty_files()`), just the files for a particular dataset (i.e. an entire time series) (run `dataset(<name>)@source`). 
 
 Here *curated* means not just all the files provided by the publisher of the data, but all the files that comprise a nice clean time series in order (real datasets contain preliminary or staged files in near-real-time that are later updated and made official). We clean up this set and arrange sooty to access the set that we authorize as being *unique* and *ordered in time*, and so this presents as a table with the following columns: 
 
 - **date** this is the date(-time) of the data in the file 
 - **source** this is the data file, a spatial package should be able to read this directly
 
-(there will be other columns but we're not committed to those, we keep things like internal details of where the data live so that we can easily change that in future, but this is all WIP). 
+(there are other columns but we're not committed to those, we keep things like internal details of where the data live so that we can easily change that in future, but this is all WIP). 
 
 sooty relies heavily on the [bowerbird](https://docs.ropensci.org/bowerbird/) and [blueant](https://australianantarcticdivision.github.io/blueant/) packages maintained by [Ben Raymond](https://github.com/raymondben) in the IDEA project at the AAD. 
 
