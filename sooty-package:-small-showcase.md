@@ -243,24 +243,27 @@ That can be explored for time ranges, and available datasets. This enables us to
 
 ```r
 library(sooty)
-sooty_files() |> dplyr::group_by(Dataset) |> dplyr::summarize(earliest = min(date), latest = max(date), n = n())
+sooty_files() |> 
+     dplyr::mutate(date = as.Date(date)) |>  dplyr::group_by(Dataset) |> 
+     dplyr::summarize(earliest = min(date), latest = max(date), n = dplyr::n()) |> 
+     dplyr::arrange(earliest, Dataset)
 ```
 
 ```
 # A tibble: 11 × 4
-   Dataset                        earliest            latest                  n
-   <chr>                          <dttm>              <dttm>              <int>
- 1 BREMEN-SEAICE-SMOS-north       2010-05-01 00:00:00 2025-05-13 00:00:00  5467
- 2 BREMEN-SEAICE-SMOS-south       2010-10-01 00:00:00 2016-05-03 00:00:00    12
- 3 NSIDC_SEAICE_PS_N25km          1978-10-26 00:00:00 2025-05-13 00:00:00 16996
- 4 NSIDC_SEAICE_PS_S25km          1978-10-26 00:00:00 2025-05-13 00:00:00 16996
- 5 SEALEVEL_GLO_PHY_L4            1993-01-01 00:00:00 2025-05-14 00:00:00 11708
- 6 antarctica-amsr2-asi-s3125-tif 2012-07-02 00:00:00 2025-05-13 00:00:00  4688
- 7 ccmp-wind-product-v2           1993-01-02 00:00:00 2024-08-31 00:00:00 11552
- 8 esacci-tif                     1997-09-01 00:00:00 2025-03-01 00:00:00   331
- 9 ghrsst-tif                     2002-06-01 00:00:00 2025-05-13 00:00:00  8383
-10 oisst-avhrr-v02r01             1981-09-01 00:00:00 2025-05-13 00:00:00 15961
-11 oisst-tif                      1981-09-01 00:00:00 2025-05-13 00:00:00 15961
+   Dataset                        earliest   latest         n
+   <chr>                          <date>     <date>     <int>
+ 1 NSIDC_SEAICE_PS_N25km          1978-10-26 2025-05-13 16996
+ 2 NSIDC_SEAICE_PS_S25km          1978-10-26 2025-05-13 16996
+ 3 oisst-avhrr-v02r01             1981-09-01 2025-05-13 15961
+ 4 oisst-tif                      1981-09-01 2025-05-13 15961
+ 5 SEALEVEL_GLO_PHY_L4            1993-01-01 2025-05-14 11708
+ 6 ccmp-wind-product-v2           1993-01-02 2024-08-31 11552
+ 7 esacci-tif                     1997-09-01 2025-03-01   331
+ 8 ghrsst-tif                     2002-06-01 2025-05-13  8383
+ 9 BREMEN-SEAICE-SMOS-north       2010-05-01 2025-05-13  5467
+10 BREMEN-SEAICE-SMOS-south       2010-10-01 2016-05-03    12
+11 antarctica-amsr2-asi-s3125-tif 2012-07-02 2025-05-13  4688
 ```
 
 There is also a `dataset()` object, we can create one like this: 
