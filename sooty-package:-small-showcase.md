@@ -210,7 +210,6 @@ getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
 
 
 
-(We haven't had time yet to describe what the datasets are but as a brief guide): 
 
 ```
 
