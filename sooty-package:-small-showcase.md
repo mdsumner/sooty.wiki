@@ -121,6 +121,8 @@ Now some real examples, those named datasets have access to time series raster d
 
 ### Sea ice southern hemisphere at 3.125 km resolution. 
 
+This is a [`SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html) object as defined by the terra package. 
+
 ```r
 getdata("antarctica-amsr2-asi-s3125-tif")
 #> class       : SpatRaster 
