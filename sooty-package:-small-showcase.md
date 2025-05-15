@@ -2,7 +2,7 @@ Welcome to sooty! This is an in-development [R package](https://www.r-project.or
 
 [sooty](https://mdsumner.github.io/sooty/) provides access to time series data of ocean surface properties: temperature (SST), altimetry, sea ice, currents, chlorophyll-a, and winds. 
 
-We intend this to replace some of our [existing data science support](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
+We intend this to improve some of our [data science software](https://australianantarcticdivision.github.io/raadtools/) for working with remote-sensing / model-output / environmental  data sets. 
 
 ## Caveats first
 
@@ -370,6 +370,15 @@ This is a good question, without a great answer yet.
 1)  the files themselves can be interrogated for metadata and that is all we can help with for the moment. Try the terra package `metags()` function for now on the `SpatRaster` object.  
 2) sometimes the url includes the full path to where they existed on the internet, remove the "/vsicurl/https://host.org/Dataset/" part and replace with "https://" to find the source file. 
 3) We will build catalogs of the provenance metadata at some point and work to make this easily findable. 
+
+### Will sooty replace raadtools? 
+
+We're not sure yet, at the moment sooty represents a core part of [raadtools](https://australianantarcticdivision.github.io/raadtools/): the file catalogue and indexing of datasets but with various improvements. 
+
+1) the catalog is readable by anyone using R 
+2) the catalog is just a list of files and can be used by various software packages and different languages 
+3) the catalog is independent of our deployment of data science tools and computing systems
+4) the catalog of files is maintained and hosted on a more powerful and flexible system than raadtools has had. As an improved core part we can experiment with different ways of deploying and improving it without disrupting the existing raadtools system. 
 
 ### How is this data licensed? 
 
