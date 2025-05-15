@@ -206,7 +206,7 @@ getdata("NSIDC_SEAICE_PS_S25km")
 #> time (days) : 2025-05-13
 ```
 
-### Specify a particular date(-time)
+## Specify a particular date(-time)
 
 Above we run out function without specifying the date so we got the latest available. Now we can give a specific date. 
 
