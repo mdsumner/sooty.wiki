@@ -98,20 +98,20 @@ Now, some examples.
 
 getdata(dataset = "I-don't-exist")
 
-Error in getdata(dataset = "I-don't-exist") : 
-  dataset 'I-don't-exist' not available, pick one from:
+#> Error in getdata(dataset = "I-don't-exist") : 
+#>   dataset 'I-don't-exist' not available, pick one from:
 
-antarctica-amsr2-asi-s3125-tif
-BREMEN-SEAICE-SMOS-north
-BREMEN-SEAICE-SMOS-south
-ccmp-wind-product-v2
-esacci-tif
-ghrsst-tif
-NSIDC_SEAICE_PS_N25km
-NSIDC_SEAICE_PS_S25km
-oisst-avhrr-v02r01
-oisst-tif
-SEALEVEL_GLO_PHY_L4
+#> antarctica-amsr2-asi-s3125-tif
+#> BREMEN-SEAICE-SMOS-north
+#> BREMEN-SEAICE-SMOS-south
+#> ccmp-wind-product-v2
+#> esacci-tif
+#> ghrsst-tif
+#> NSIDC_SEAICE_PS_N25km
+#> NSIDC_SEAICE_PS_S25km
+#> oisst-avhrr-v02r01
+#> oisst-tif
+#> SEALEVEL_GLO_PHY_L4
 ```
 
 Sea ice southern hemisphere at 3.125 km resolution. 
