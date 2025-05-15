@@ -2,15 +2,23 @@ Welcome to the sooty! This is an in-development package by the Integrated Digita
 
 We intend this to replace some of our existing data science support for working with remote sensing / environmental / model output data sets. 
 
+### Caveats first
+
 In this code below we create a function called `getdata()` which represents the kind of functionality that we might use to replace existing systems, but please treat this as unsupported and in-development for now. Any feedback is welcome, but be aware that names of things and functionality will probably change before an official release of any software. 
 
 Also please be aware that availability of datasets and their form may change, access to the file list in sooty is always live, and the actual coverage or availability of the data can change (but we hope to make this as smooth and reliable as possible!). 
+
+
+### Show me the code
+
+In the examples below we aim for this to work anywhere to run in R. There may be limitations in R or package versions, so please let us now of your experiences installing the packages and running the function. We need to install the sooty package from Github, and at very least need installed 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'. The code below will do this if needed. 
+
 
 First install some packages and define the `getdata()` function. 
 
 ```R
 #install.packages("remotes")
-remotes::install_cran(c("arrow", "curl", "dplyr", "S7"))
+remotes::install_cran(c("arrow", "curl", "dplyr", "S7", "terra"))
 remotes::install_github("mdsumner/sooty")
 
 #' Get data, a throwaway example function to test sooty
@@ -27,6 +35,7 @@ remotes::install_github("mdsumner/sooty")
 #' @param latest logical, `TRUE` by default to return most recent availalbe data, if `FALSE` return earliest available
 #'
 #' @returns a 'SpatRaster' as supported by the terra package
+#' @importFrom terra rast time 
 #' @export
 #'
 #' @examples
