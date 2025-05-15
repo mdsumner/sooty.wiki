@@ -92,11 +92,12 @@ getdata <- function(dataset, date, latest = TRUE) {
 
 ## What dataset names can we use? 
 
-First, we can find out from sooty what datasets it knows about, with helpful feedback. Run our `getdata()` to find out. 
+First, we can find out from sooty what datasets it knows about, with helpful feedback. Run `getdata()` to find out. 
 
 ```r
 ## no arguments, or an invalid dataset name we get a list of available datasets
-#getdata()
+
+getdata()  ## error! but will list dataset names to use
 
 getdata(dataset = "I-don't-exist")
 
