@@ -352,5 +352,24 @@ ds@source
 The great thing about the `ds` object is is that the `@properties` are *always live*. Accesing a property with `@` actually triggers a function call, and this always calls out to the internet store where the sooty files are kept, so we are now a lot more reliable with getting the very latest data (all going well). 
 
 
+## Frequently asked questions
+
+### How can I find out the provenance or source of these data? 
+
+This is a good question, without a great answer yet - the files themselves can be interrogated for metadata and that is all we can help with for the moment. Try the terra package `metags()` function for now on the `SpatRaster` object.  Sometimes the files actually share the full path to where they existed on the internet, remove the "/vsicurl/https://host.org/Dataset/" part and replace with "https://" to find the source file. 
+
+### Why can't I  open this data source? 
+
+There are a huge range of software builds for these tools and it can be due to any of these. We can only advise to make sure your R and packages are up to date, and if it's still a problem please let us know. 
+
+* operating system (linux, windows, macos) sometimes the system doesn't have sufficient versions installed, and sometimes CRAN doesn't support the right library version
+* some capabilities may not be enabled or allowed (network access, streaming data, or computing speed and memory capacity can affect)
+* a mix of R versions and R package versions (best we can do is update everything and try again)
+
+Feel free to contact us for specific questions, we might not be able to help but we can make this list of questions more informative and hopefully use the information to improve the software support where we can. 
+
+### Why do I get the error `...userfaultd...GDAL_SKIP` ?
+
+This can affect reading a NetCDF file over the internet on Windows. Unfortunately we can only offer options 1) download the file, and 2) in future we may reformat these data to avoid this problem. 
 
 
