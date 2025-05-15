@@ -367,7 +367,7 @@ Above we wrote a function to actually load and read the data with the terra pack
 This is a good question, without a great answer yet. 
 
 1)  the files themselves can be interrogated for metadata and that is all we can help with for the moment. Try the terra package `metags()` function for now on the `SpatRaster` object.  
-2) sometimes the url includes the full path to where they existed on the internet, remove the "/vsicurl/https://host.org/Dataset/" part and replace with "https://" to find the source file. 
+2) sometimes the url includes the full path to where they existed on the internet, remove the `/vsicurl/https://host.org/Dataset/` part and replace with `https://` to find the source file. 
 3) We will build catalogs of the provenance metadata at some point and work to make this easily findable. 
 
 ### Will sooty replace raadtools? 
