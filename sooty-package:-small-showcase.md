@@ -1,0 +1,217 @@
+Welcome to the sooty! This is an in-development package by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
+
+We intend this to replace some of our existing data science support for working with remote sensing / environmental / model output data sets. 
+
+In this code below we create a function called `getdata()` which represents the kind of functionality that we might use to replace existing systems, but please treat this as unsupported and in-development for now. Any feedback is welcome, but be aware that names of things and functionality will probably change before an official release of any software. 
+
+Also please be aware that availability of datasets and their form may change, access to the file list in sooty is always live, and the actual coverage or availability of the data can change (but we hope to make this as smooth and reliable as possible!). 
+
+First install some packages and define the `getdata()` function. 
+
+```R
+#install.packages("remotes")
+remotes::install_cran(c("arrow", "curl", "dplyr", "S7"))
+remotes::install_github("mdsumner/sooty")
+
+#' Get data, a throwaway example function to test sooty
+#'
+#' This function will retrieve raster data for a single date, for a given 'dataset', and 'date'. 
+#' 
+#' If 'dataset' is not supplied a message will print out the ones that are available to choose from. 
+#' 
+#' If 'date' is not supplied, the latest available will be returned.  Use a format like '2015-05-01',
+#' or supply an actual R date/datetime format 'Date' or 'POSIXct'. 
+#' 
+#' @param dataset character string, name of an available dataset (see Details)
+#' @param date date, date-time, or date string (see Details)
+#' @param latest logical, `TRUE` by default to return most recent availalbe data, if `FALSE` return earliest available
+#'
+#' @returns a 'SpatRaster' as supported by the terra package
+#' @export
+#'
+#' @examples
+#' x <- getdata("oisst-tif", "2010-01-01")
+#' library(terra)
+#' plot(x)
+getdata <- function(dataset, date, latest = TRUE) {
+  avds <- sooty:::dataset()@available_datasets
+  ord <- order(tolower(avds))
+  avds <- avds[ord] ## user normal person sort
+  if (missing(dataset)) dataset <- NULL
+  if (!is.null(dataset)) {
+    if (!dataset %in% avds) {
+      msg <- sprintf("dataset '%s' not available, pick one from:\n\n%s",  dataset, paste0(avds, collapse = "\n"))
+      stop(msg)
+    }
+  } else {
+    msg <- sprintf("\nno dataset specified, pick one with ', dataset = \"<datasetname>\"' \n\navailable datasets:\n\n%s", paste0(avds, collapse = "\n"))
+    stop(msg)
+  }
+
+  ds <- sooty::dataset(dataset)
+  files <- ds@source
+  if (missing(date)) {
+    date <- if (latest) max(files$date) else min(files$date)
+  } else {
+    if (length(date) > 1) message("length of parameter 'date' > 1, ignoring and only returning first available")
+    date <- as.POSIXct(date[1L], tz = "UTC")
+    if (is.null(date) || is.na(date)) stop("cannot determine value of 'date' parameter")
+  }
+  ## dangerous
+  idx <- findInterval(as.Date(date), as.Date(files$date))
+  if (is.na(idx) || length(idx) < 1) stop(sprintf("cannot find matching data in %s from  'date' parameter", dataset))
+  
+  dsn <- files$source[idx]
+  out <- try(terra::rast(dsn), silent = TRUE)
+  if (inherits(out, "try-error")) stop(sprintf("unable to read %s from %s", dsn, dataset))
+  if (terra::nlyr(out) == 1L) terra::time(out) <- files$date[idx]
+  out
+}
+
+```
+
+Now, some examples. 
+
+```r
+## no arguments, or an invalid dataset name we get a list of available datasets
+#getdata()
+#getdata(dataset = "I-don't-exist")
+```
+
+Sea ice southern hemisphere at 3.125 km resolution. 
+
+```r
+getdata("antarctica-amsr2-asi-s3125-tif")
+#> class       : SpatRaster 
+#> dimensions  : 2656, 2528, 1  (nrow, ncol, nlyr)
+#> resolution  : 3125, 3125  (x, y)
+#> extent      : -3950000, 3950000, -3950000, 4350000  (xmin, xmax, ymin, ymax)
+#> coord. ref. : WGS 84 / NSIDC Sea Ice Polar Stereographic South (EPSG:3976) 
+#> source      : asi-AMSR2-s3125-20250513-v5.4.tif 
+#> color table : 1 
+#> name        : asi-AMSR2-s3125-20250513-v5.4 
+#> time        : 2025-05-13 UTC
+```
+
+Global sea surface temperature. 
+
+```r
+## this one is broken today, out of our control unfortunately
+#getdata("ghrsst-tif")
+
+getdata("oisst-tif")  ## warning this one will change from 0,360 longitudes to -180,180 sometime soon
+#> class       : SpatRaster 
+#> dimensions  : 720, 1440, 1  (nrow, ncol, nlyr)
+#> resolution  : 0.25, 0.25  (x, y)
+#> extent      : 0, 360, -90, 90  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326) 
+#> source      : oisst-avhrr-v02r01.20250512_preliminary_sst.tif 
+#> name        : oisst-avhrr-v02r01.20250512_preliminary_sst 
+#> time        : 2025-05-12 UTC 
+```
+
+Global winds at 6hourly time step. 
+
+``` r
+
+getdata("ccmp-wind-product-v2")
+#> class       : SpatRaster 
+#> dimensions  : 720, 1440, 16  (nrow, ncol, nlyr)
+#> resolution  : 0.25, 0.2179416  (x, y)
+#> extent      : 0, 360, -78.45897, 78.45897  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84) 
+#> sources     : CCMP_Wind_Analysis_20240831_V03.1_L4.nc:uwnd  (4 layers) 
+#>               CCMP_Wind_Analysis_20240831_V03.1_L4.nc:vwnd  (4 layers) 
+#>               CCMP_Wind_Analysis_20240831_V03.1_L4.nc:ws  (4 layers) 
+#>               CCMP_Wind_Analysis_20240831_V03.1_L4.nc:nobs  (4 layers) 
+#> varnames    : uwnd (u-wind vector component at 10 meters) 
+#>               vwnd (v-wind vector component at 10 meters) 
+#>               ws (wind speed at 10 meters) 
+#>               ...
+#> names       : uwnd_1, uwnd_2, uwnd_3, uwnd_4, vwnd_1, vwnd_2, ... 
+#> unit        :  m s-1,  m s-1,  m s-1,  m s-1,  m s-1,  m s-1, ... 
+#> time        : 2024-08-31 to 2024-08-31 18:00:00 (2 steps) UTC
+```
+
+Southern hemisphere sea ice at 25km resolution, since 1978. 
+
+``` r
+
+getdata("NSIDC_SEAICE_PS_S25km")
+#> class       : SpatRaster 
+#> dimensions  : 332, 316, 3  (nrow, ncol, nlyr)
+#> resolution  : 25000, 25000  (x, y)
+#> extent      : -3950000, 3950000, -3950000, 4350000  (xmin, xmax, ymin, ymax)
+#> coord. ref. : NSIDC Sea Ice Polar Stereographic South (EPSG:3412) 
+#> sources     : NSIDC0081_SEAICE_PS_S25km_20250513_v2.0.nc:F16_ICECON  
+#>               NSIDC0081_SEAICE_PS_S25km_20250513_v2.0.nc:F17_ICECON  
+#>               NSIDC0081_SEAICE_PS_S25km_20250513_v2.0.nc:F18_ICECON  
+#> varnames    : F16_ICECON (Sea Ice Concentration) 
+#>               F17_ICECON (Sea Ice Concentration) 
+#>               F18_ICECON (Sea Ice Concentration) 
+#> names       :                 F16_ICECON,                 F17_ICECON,                 F18_ICECON 
+#> unit        : Fraction between 0.0 - 1.0, Fraction between 0.0 - 1.0, Fraction between 0.0 - 1.0 
+#> time (days) : 2025-05-13
+```
+
+
+``` r
+## specify a given date
+getdata("antarctica-amsr2-asi-s3125-tif", as.Date("2024-10-10"))
+#> class       : SpatRaster 
+#> dimensions  : 2656, 2528, 1  (nrow, ncol, nlyr)
+#> resolution  : 3125, 3125  (x, y)
+#> extent      : -3950000, 3950000, -3950000, 4350000  (xmin, xmax, ymin, ymax)
+#> coord. ref. : WGS 84 / NSIDC Sea Ice Polar Stereographic South (EPSG:3976) 
+#> source      : asi-AMSR2-s3125-20241010-v5.4.tif 
+#> color table : 1 
+#> name        : asi-AMSR2-s3125-20241010-v5.4 
+#> time        : 2024-10-10 UTC
+```
+
+
+``` r
+
+## this product has multiple time steps
+getdata("ccmp-wind-product-v2", as.Date("2024-01-10"))
+#> class       : SpatRaster 
+#> dimensions  : 720, 1440, 16  (nrow, ncol, nlyr)
+#> resolution  : 0.25, 0.2179416  (x, y)
+#> extent      : 0, 360, -78.45897, 78.45897  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84) 
+#> sources     : CCMP_Wind_Analysis_20240110_V03.1_L4.nc:uwnd  (4 layers) 
+#>               CCMP_Wind_Analysis_20240110_V03.1_L4.nc:vwnd  (4 layers) 
+#>               CCMP_Wind_Analysis_20240110_V03.1_L4.nc:ws  (4 layers) 
+#>               CCMP_Wind_Analysis_20240110_V03.1_L4.nc:nobs  (4 layers) 
+#> varnames    : uwnd (u-wind vector component at 10 meters) 
+#>               vwnd (v-wind vector component at 10 meters) 
+#>               ws (wind speed at 10 meters) 
+#>               ...
+#> names       : uwnd_1, uwnd_2, uwnd_3, uwnd_4, vwnd_1, vwnd_2, ... 
+#> unit        :  m s-1,  m s-1,  m s-1,  m s-1,  m s-1,  m s-1, ... 
+#> time        : 2024-01-10 to 2024-01-10 18:00:00 (2 steps) UTC
+```
+
+``` r
+
+## this product may have multiple variables (same data, different sensor/platform)        
+getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
+#> class       : SpatRaster 
+#> dimensions  : 332, 316, 1  (nrow, ncol, nlyr)
+#> resolution  : 25000, 25000  (x, y)
+#> extent      : -3950000, 3950000, -3950000, 4350000  (xmin, xmax, ymin, ymax)
+#> coord. ref. : NSIDC Sea Ice Polar Stereographic South (EPSG:3412) 
+#> source      : NSIDC0051_SEAICE_PS_S25km_20240110_v2.0.nc 
+#> varname     : F17_ICECON (Sea Ice Concentration) 
+#> name        :                 F17_ICECON 
+#> unit        : Fraction between 0.0 - 1.0 
+#> time        : 2024-01-10 UTC
+```
+
+
+
+(We haven't had time yet to describe what the datasets are but as a brief guide): 
+
+```
+
+
