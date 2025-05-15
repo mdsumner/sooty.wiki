@@ -17,7 +17,7 @@ sooty must be installed from Github, and there may be limitations depending on R
 
 sooty requires CRAN packages 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'.  (Note that while an early version 'sooty' is on CRAN, it must be the github version, for now). 
 
-The code below will do everything needed. 
+The code below will do everything needed. (If R says "do you wish to  install from sources ..." click No, contact us if any problems). 
 
 ### Show me the code!
 
