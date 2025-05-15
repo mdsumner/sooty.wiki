@@ -119,12 +119,23 @@ getdata("antarctica-amsr2-asi-s3125-tif")
 #> time        : 2025-05-13 UTC
 ```
 
-Global sea surface temperature. 
+Global sea surface temperature (SST), high resolution.  
 
 ```r
-## this one is broken today, out of our control unfortunately
-#getdata("ghrsst-tif")
+getdata("ghrsst-tif")
+#> class       : SpatRaster 
+#> dimensions  : 17999, 36000, 1  (nrow, ncol, nlyr)
+#> resolution  : 0.01, 0.01  (x, y)
+#> extent      : -179.995, 180.005, -89.995, 89.995  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326) 
+#> source      : 20250513090000-JPL-L4_GHRSST-SSTfnd-MUR-GLOB-v02.0-fv04.1_analysed_sst.tif 
+#> name        : 20250513090000-JPL-L4_GHRSST-S~GLOB-v02.0-fv04.1_analysed_sst 
+#> time        : 2025-05-13 UTC
+```
 
+Global sea surface temperature (SST), low resolution.  
+
+```r
 getdata("oisst-tif")  ## warning this one will change from 0,360 longitudes to -180,180 sometime soon
 #> class       : SpatRaster 
 #> dimensions  : 720, 1440, 1  (nrow, ncol, nlyr)
