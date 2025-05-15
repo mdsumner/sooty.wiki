@@ -1,6 +1,6 @@
-Welcome to sooty! This is an in-development package by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
+Welcome to sooty! This is an in-development [R package](https://www.r-project.org/) by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
 
-sooty provides access to time series data of ocean surface properties: temperature, altimetry, sea ice, currents, chlorophyll-a, and winds. 
+[sooty](https://mdsumner.github.io/sooty/) provides access to time series data of ocean surface properties: temperature, altimetry, sea ice, currents, chlorophyll-a, and winds. 
 
 We intend this to replace some of our existing data science support for working with remote-sensing / model-output / environmental  data sets. 
 
