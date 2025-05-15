@@ -122,7 +122,8 @@ Now some real examples, those named datasets have access to time series raster d
 
 ### Sea ice southern hemisphere at 3.125 km resolution. 
 
-This is a [`SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html) object as defined by the terra package. 
+
+
 
 ```r
 getdata("antarctica-amsr2-asi-s3125-tif")
@@ -136,6 +137,10 @@ getdata("antarctica-amsr2-asi-s3125-tif")
 #> name        : asi-AMSR2-s3125-20250513-v5.4 
 #> time        : 2025-05-13 UTC
 ```
+
+This is a [`SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html) object as defined by the terra package. The data is a rectangular array of floating point values of sea ice concentration. The object reports the size of the data in pixels (`dimension`), the size of the pixels (`resolution`, width and height in x,y directions), the geographic `extent`, and the `coord.ref` (or CRS, the map projection), some other details and the date. See the [terra package](https://rspatial.github.io/terra/index.html) for details of working with these objects. 
+
+We don't need terra to work with these data, other packages such as [gdalraster](https://usdaforestservice.github.io/gdalraster/) and [stars](https://r-spatial.github.io/stars/) work as well to open and read these urls. 
 
 ### Global sea surface temperature (SST), high resolution.  
 
