@@ -41,6 +41,7 @@ remotes::install_github("mdsumner/sooty")
 #' library(terra)
 #' plot(x)
 getdata <- function(dataset, date, latest = TRUE) {
+  library(terra)  
   avds <- sooty:::dataset()@available_datasets
   ord <- order(tolower(avds))
   avds <- avds[ord] ## user normal person sort
