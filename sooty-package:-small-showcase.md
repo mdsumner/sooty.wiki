@@ -356,9 +356,17 @@ The great thing about the `ds` object is is that the `@properties` are *always l
 
 ### How can I find out the provenance or source of these data? 
 
-This is a good question, without a great answer yet - the files themselves can be interrogated for metadata and that is all we can help with for the moment. Try the terra package `metags()` function for now on the `SpatRaster` object.  Sometimes the files actually share the full path to where they existed on the internet, remove the "/vsicurl/https://host.org/Dataset/" part and replace with "https://" to find the source file. 
+This is a good question, without a great answer yet. 
 
-### Why can't I  open this data source? 
+1)  the files themselves can be interrogated for metadata and that is all we can help with for the moment. Try the terra package `metags()` function for now on the `SpatRaster` object.  
+2) sometimes the url includes the full path to where they existed on the internet, remove the "/vsicurl/https://host.org/Dataset/" part and replace with "https://" to find the source file. 
+3) We will build catalogs of the provenance metadata at some point and work to make this easily findable. 
+
+### How is this data licensed? 
+
+We can't provide specific licensing for now without digging into the source urls themselves, but all data are from freely available public sources that allow onshare and republication. 
+
+### Why can't I open this data source? 
 
 There are a huge range of software builds for these tools and it can be due to any of these. We can only advise to make sure your R and packages are up to date, and if it's still a problem please let us know. 
 
