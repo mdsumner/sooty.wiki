@@ -1,4 +1,4 @@
-Welcome to the sooty! This is an in-development package by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
+Welcome to sooty! This is an in-development package by the Integrated Digital East Antarctica project at the Australian Antarctic Division. 
 
 We intend this to replace some of our existing data science support for working with remote sensing / environmental / model output data sets. 
 
