@@ -8,11 +8,9 @@ In this code below we create a function called `getdata()` which represents the 
 
 Also please be aware that availability of datasets and their form may change, access to the file list in sooty is always live, and the actual coverage or availability of the data can change (but we hope to make this as smooth and reliable as possible!). 
 
+In the examples below we aim for this to **work anywhere** to run in R. There may be limitations in R or package versions, so please let us know of your experiences installing the packages and running the function. We need to install the sooty package from Github, and at very least need installed 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'. The code below will do this if needed. 
 
-### Show me the code
-
-In the examples below we aim for this to work anywhere to run in R. There may be limitations in R or package versions, so please let us now of your experiences installing the packages and running the function. We need to install the sooty package from Github, and at very least need installed 'remotes', 'arrow', 'curl', 'dplyr', 'S7', and 'terra'. The code below will do this if needed. 
-
+### Show me the code!
 
 First install some packages and define the `getdata()` function.   ('sooty' is on CRAN, but that won't work for us it must be the github version, for now). 
 
