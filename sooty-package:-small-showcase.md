@@ -6,7 +6,7 @@ We intend this to replace some of our [existing data science support](https://au
 
 ### Caveats first
 
-In this code below we create a function called `getdata()` to read raster data, feedback is welcome, but be aware that names of things and functionality will probably change before an official release of any software. 
+In this code below we create a function called `getdata()` to read raster data, it handles choice of dataset and date, and then finds the relevant url and opens it with the R [terra package](https://rspatial.github.io/terra/index.html) which uses [GDAL](https://gdal.org/) to read geospatial data. 
 
 The form and availability of datasets may change (but we hope to make this as smooth and reliable as possible!). 
 
