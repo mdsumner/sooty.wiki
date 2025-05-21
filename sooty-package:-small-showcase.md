@@ -275,7 +275,7 @@ getdata("NSIDC_SEAICE_PS_S25km", as.Date("2024-01-10"))
 
 ## What is sooty doing? 
 
-There's no spatial-data functionality in sooty itself, it just knows about some datasets that we are interested in for Southern Ocean research. These are files on the internet that spatial packages in R can read directly, and sooty allows to get a huge file listing of every *curated* file we have access to (run `sooty_files()`), just the files for a particular dataset (i.e. an entire time series) (run `dataset(<name>)@source`). 
+There's no spatial-data functionality in sooty itself, it just knows about some datasets that we are interested in for Southern Ocean research. These are files on the internet that spatial packages in R can read directly, and sooty allows to get a huge file listing of every *curated* file we have access to (run `sooty_files()`), just the files for a particular dataset (i.e. an entire time series) (run `datasource(<name>)@source`). 
 
 Here *curated* means not just all the files provided by the publisher of the data, but all the files that comprise a nice clean time series in order (real datasets contain preliminary or staged files in near-real-time that are later updated and made official). We clean up this set and arrange sooty to access the set that we authorize as being *unique* and *ordered in time*, and so this presents as a table with the following columns: 
 
@@ -321,12 +321,12 @@ sooty_files() |>
 11 antarctica-amsr2-asi-s3125-tif 2012-07-02 2025-05-13  4688
 ```
 
-There is also a `dataset()` object, we can create one like this: 
+There is also a `datasource()` object, we can create one like this: 
 
 ```r
 library(sooty)
 
-ds <- dataset("esacci-tif")
+ds <- datasource("esacci-tif")
 
 ds@source
 
