@@ -56,7 +56,7 @@ remotes::install_github("mdsumner/sooty")
 #' plot(x)
 getdata <- function(dataset, date, latest = TRUE) {
   suppressPackageStartupMessages(library(terra)) 
-  avds <- sooty:::dataset()@available_datasets
+  avds <- sooty::available_datasets()
   ord <- order(tolower(avds))
   avds <- avds[ord] ## user normal person sort
   if (missing(dataset)) dataset <- NULL
@@ -70,7 +70,7 @@ getdata <- function(dataset, date, latest = TRUE) {
     stop(msg)
   }
 
-  ds <- sooty::dataset(dataset)
+  ds <- sooty::datasource(dataset)
   files <- ds@source
   if (missing(date)) {
     date <- if (latest) max(files$date) else min(files$date)
