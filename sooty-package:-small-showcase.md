@@ -110,7 +110,7 @@ getdata(dataset = "I-don't-exist")
 #> BREMEN-SEAICE-SMOS-north
 #> BREMEN-SEAICE-SMOS-south
 #> ccmp-wind-product-v2
-#> esacci-tif
+#> esacci-oc-l3s-chlor-a-merged-5day
 #> ghrsst-tif
 #> NSIDC_SEAICE_PS_N25km
 #> NSIDC_SEAICE_PS_S25km
@@ -308,17 +308,17 @@ sooty_files() |>
 # A tibble: 11 × 4
    Dataset                        earliest   latest         n
    <chr>                          <date>     <date>     <int>
- 1 NSIDC_SEAICE_PS_N25km          1978-10-26 2025-05-13 16996
- 2 NSIDC_SEAICE_PS_S25km          1978-10-26 2025-05-13 16996
- 3 oisst-avhrr-v02r01             1981-09-01 2025-05-13 15961
- 4 oisst-tif                      1981-09-01 2025-05-13 15961
- 5 SEALEVEL_GLO_PHY_L4            1993-01-01 2025-05-14 11708
- 6 ccmp-wind-product-v2           1993-01-02 2024-08-31 11552
- 7 esacci-tif                     1997-09-01 2025-03-01   331
- 8 ghrsst-tif                     2002-06-01 2025-05-13  8383
- 9 BREMEN-SEAICE-SMOS-north       2010-05-01 2025-05-13  5467
-10 BREMEN-SEAICE-SMOS-south       2010-10-01 2016-05-03    12
-11 antarctica-amsr2-asi-s3125-tif 2012-07-02 2025-05-13  4688
+ 1 NSIDC_SEAICE_PS_N25km             1978-10-26 2025-05-13 16996
+ 2 NSIDC_SEAICE_PS_S25km             1978-10-26 2025-05-13 16996
+ 3 oisst-avhrr-v02r01                1981-09-01 2025-05-13 15961
+ 4 oisst-tif                         1981-09-01 2025-05-13 15961
+ 5 SEALEVEL_GLO_PHY_L4               1993-01-01 2025-05-14 11708
+ 6 ccmp-wind-product-v2              1993-01-02 2024-08-31 11552
+ 7 esacci-oc-l3s-chlor-a-merged-5day 1997-09-01 2025-03-01   331
+ 8 ghrsst-tif                        2002-06-01 2025-05-13  8383
+ 9 BREMEN-SEAICE-SMOS-north          2010-05-01 2025-05-13  5467
+10 BREMEN-SEAICE-SMOS-south          2010-10-01 2016-05-03    12
+11 antarctica-amsr2-asi-s3125-tif    2012-07-02 2025-05-13  4688
 ```
 
 There is also a `datasource()` object, we can create one like this: 
@@ -326,7 +326,7 @@ There is also a `datasource()` object, we can create one like this:
 ```r
 library(sooty)
 
-ds <- datasource("esacci-tif")
+ds <- datasource("esacci-oc-l3s-chlor-a-merged-5day")
 
 ds@source
 
@@ -336,20 +336,20 @@ ds@source
 
 
 ```
-# A tibble: 331 × 7
-   date                source                                                                                                                                                         Dataset Bucket Key   Protocol Host 
-   <dttm>              <chr>                                                                                                                                                          <chr>   <chr>  <chr> <chr>    <chr>
- 1 1997-09-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 2 1997-10-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 3 1997-11-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 4 1997-12-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1997/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 5 1998-01-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 6 1998-02-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 7 1998-03-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 8 1998-04-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
- 9 1998-05-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
-10 1998-06-01 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fileServer/cci/v6.0-release/geographic/monthly/chlor_a/1998/ESACCI-OC-L3S-CHL… esacci… idea-… www.… /vsicurl http…
-# ℹ 321 more rows
+# A tibble: 2,019 × 7
+   date                source                                                                               Dataset Bucket Key   Protocol Host 
+   <dttm>              <chr>                                                                                <chr>   <chr>  <chr> <chr>    <chr>
+ 1 1997-09-03 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 2 1997-09-08 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 3 1997-09-13 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 4 1997-09-18 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 5 1997-09-23 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 6 1997-09-28 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 7 1997-10-03 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 8 1997-10-08 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+ 9 1997-10-18 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+10 1997-10-23 00:00:00 /vsicurl/https://projects.pawsey.org.au/idea-esacci/www.oceancolour.org/thredds/fil… esacci… idea-… www.… /vsicurl http…
+# ℹ 2,009 more rows
 # ℹ Use `print(n = ...)` to see more rows
 ```
 
